@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Período em que uma mesa está ocupada por clientes; pode reunir suas comandas. */
 @Entity
 @Table(name = "occupancies")
 @Getter

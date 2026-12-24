@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Parte de um pagamento destinada a abater o valor de uma comanda específica. */
 @Entity
 @Table(name = "payment_allocations")
 @Getter

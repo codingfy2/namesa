@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Parcela de um pagamento feita por uma forma específica, como dinheiro ou cartão. */
 @Entity
 @Table(name = "payment_parts")
 @Getter

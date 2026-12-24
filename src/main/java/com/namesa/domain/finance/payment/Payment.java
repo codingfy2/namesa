@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Pagamento registrado no caixa, que pode ser dividido entre formas e comandas. */
 @Entity
 @Table(name = "payments")
 @Getter

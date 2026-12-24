@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Acontecimento no atendimento de um item do pedido, com tipo, quantidade e autor. */
 @Entity
 @Table(name = "item_events")
 @Getter

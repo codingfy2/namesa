@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Turno de operação do caixa de uma unidade, com abertura, fechamento e saldo inicial. */
 @Entity
 @Table(name = "shifts")
 @Getter

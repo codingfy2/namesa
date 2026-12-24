@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Pedido feito em uma comanda, que agrupa os produtos solicitados pelo cliente. */
 @Entity
 @Table(name = "customer_orders")
 @Getter

@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Devolução de valor de um pagamento, com quantia, motivo e responsável. */
 @Entity
 @Table(name = "refunds")
 @Getter

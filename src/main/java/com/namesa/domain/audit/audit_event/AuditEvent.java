@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Registro de uma alteração feita no sistema, com autor, operação e dados afetados. */
 @Entity
 @Table(name = "audit_events")
 @Getter

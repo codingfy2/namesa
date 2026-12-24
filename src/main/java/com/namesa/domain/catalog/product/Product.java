@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Item oferecido no cardápio, com preço, descrição e disponibilidade. */
 @Entity
 @Table(name = "products")
 @Getter

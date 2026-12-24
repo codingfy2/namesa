@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Quantidade de um item de pedido em determinado estado do atendimento. */
 @Entity
 @Table(name = "item_quantity_states")
 @Getter

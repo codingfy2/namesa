@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Registro da transferência de uma comanda de uma ocupação de mesa para outra. */
 @Entity
 @Table(name = "tab_transfers")
 @Getter

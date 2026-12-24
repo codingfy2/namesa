@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Entrada ou saída de dinheiro registrada no caixa de um turno, com motivo e autor. */
 @Entity
 @Table(name = "cash_movements")
 @Getter

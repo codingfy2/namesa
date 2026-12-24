@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Cobrança de um período da assinatura da plataforma, com valor e vencimento. */
 @Entity
 @Table(name = "subscription_charges")
 @Getter

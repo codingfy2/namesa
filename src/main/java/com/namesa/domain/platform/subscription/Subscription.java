@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Assinatura da plataforma contratada por uma unidade do restaurante. */
 @Entity
 @Table(name = "subscriptions")
 @Getter

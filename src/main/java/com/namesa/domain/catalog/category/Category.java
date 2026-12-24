@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Seção do cardápio de uma unidade, como bebidas ou sobremesas. */
 @Entity
 @Table(name = "categories")
 @Getter

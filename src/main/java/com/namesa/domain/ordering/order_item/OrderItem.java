@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Produto e quantidade incluídos em um pedido, com preço registrado no momento do pedido. */
 @Entity
 @Table(name = "order_items")
 @Getter

@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Solicitação de atendimento feita para uma mesa ou comanda e atribuível a um atendente. */
 @Entity
 @Table(name = "service_calls")
 @Getter

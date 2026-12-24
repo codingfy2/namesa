@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Função que um usuário exerce em uma unidade, como atendente ou operador de caixa. */
 @Entity
 @Table(name = "user_unit_roles")
 @Getter

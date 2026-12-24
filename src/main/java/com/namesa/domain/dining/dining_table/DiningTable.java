@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Mesa física do estabelecimento identificada para receber clientes. */
 @Entity
 @Table(name = "dining_tables")
 @Getter

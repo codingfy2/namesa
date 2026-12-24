@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Comanda de um cliente durante a ocupação de uma mesa, à qual são ligados pedidos. */
 @Entity
 @Table(name = "tabs")
 @Getter

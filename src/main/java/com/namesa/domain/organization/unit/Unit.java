@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Unidade ou filial do restaurante que possui mesas, cardápio e equipe próprios. */
 @Entity
 @Table(name = "units")
 @Getter

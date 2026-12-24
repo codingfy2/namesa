@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Sessão de acesso de um usuário, opcionalmente vinculada a uma unidade e comanda. */
 @Entity
 @Table(name = "user_sessions")
 @Getter

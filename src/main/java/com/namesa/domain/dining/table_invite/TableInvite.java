@@ -13,6 +13,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Convite de acesso a uma mesa, gerado por um atendente e válido por tempo limitado. */
 @Entity
 @Table(name = "table_invites")
 @Getter

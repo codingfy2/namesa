@@ -12,6 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/** Grupo empresarial que reúne uma ou mais unidades do estabelecimento. */
 @Entity
 @Table(name = "organization_groups")
 @Getter
