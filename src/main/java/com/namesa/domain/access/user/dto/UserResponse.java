@@ -10,5 +10,7 @@ public record UserResponse(
     String name,
     AccountStatus status,
     AccessProfile accessProfile,
+    UUID groupId,
+    UUID unitId,
     Long version
 ) {}

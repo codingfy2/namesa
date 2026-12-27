@@ -42,6 +42,12 @@ public class User {
     @Column(name = "access_profile", nullable = false)
     private AccessProfile accessProfile;
 
+    @Column(name = "group_id")
+    private UUID groupId;
+
+    @Column(name = "unit_id")
+    private UUID unitId;
+
     @Version
     private Long version;
 }

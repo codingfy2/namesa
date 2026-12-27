@@ -1,11 +1,14 @@
 package com.namesa.services;
 
 import com.namesa.domain.access.user.User;
+import com.namesa.domain.access.user.AccessProfile;
 import com.namesa.domain.access.user.dto.UserRequest;
 import com.namesa.domain.access.user.dto.UserResponse;
 import com.namesa.repositories.UserRepository;
 import com.namesa.repositories.UserSessionRepository;
 import com.namesa.repositories.UserUnitRoleRepository;
+import com.namesa.repositories.GroupRepository;
+import com.namesa.repositories.UnitRepository;
 import jakarta.persistence.EntityNotFoundException;
 import java.util.UUID;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,13 +20,18 @@ public class UserService {
     private final UserRepository repository;
     private final UserSessionRepository sessions;
     private final UserUnitRoleRepository roles;
+    private final GroupRepository groups;
+    private final UnitRepository units;
     private final PasswordEncoder passwordEncoder;
 
     public UserService(UserRepository repository, UserSessionRepository sessions,
-        UserUnitRoleRepository roles, PasswordEncoder passwordEncoder) {
+        UserUnitRoleRepository roles, GroupRepository groups, UnitRepository units,
+        PasswordEncoder passwordEncoder) {
         this.repository = repository;
         this.sessions = sessions;
         this.roles = roles;
+        this.groups = groups;
+        this.units = units;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -41,7 +49,7 @@ public class UserService {
         user.setPasswordHash(passwordEncoder.encode(request.password()));
         user.setName(name);
         user.setStatus(requireValue(request.status(), "Status"));
-        user.setAccessProfile(requireValue(request.accessProfile(), "Perfil de acesso"));
+        assignCompany(user, request);
         return toResponse(repository.save(user));
     }
 
@@ -62,7 +70,7 @@ public class UserService {
         user.setEmail(email);
         user.setName(name);
         user.setStatus(requireValue(request.status(), "Status"));
-        user.setAccessProfile(requireValue(request.accessProfile(), "Perfil de acesso"));
+        assignCompany(user, request);
         if (request.password() != null && !request.password().isBlank()) {
             user.setPasswordHash(passwordEncoder.encode(request.password()));
         }
@@ -104,8 +112,38 @@ public class UserService {
         return value;
     }
 
+    private void assignCompany(User user, UserRequest request) {
+        AccessProfile profile = requireValue(request.accessProfile(), "Perfil de acesso");
+        switch (profile) {
+            case OWNER -> {
+                UUID groupId = requireValue(request.groupId(), "Grupo do OWNER");
+                if (request.unitId() != null || !groups.existsById(groupId)) {
+                    throw new IllegalArgumentException("OWNER precisa de um grupo válido e não pode ter unidade");
+                }
+                user.setGroupId(groupId);
+                user.setUnitId(null);
+            }
+            case EMPLOYEE -> {
+                UUID unitId = requireValue(request.unitId(), "Unidade do EMPLOYEE");
+                if (request.groupId() != null || !units.existsById(unitId)) {
+                    throw new IllegalArgumentException("EMPLOYEE precisa de uma unidade válida e não pode ter grupo direto");
+                }
+                user.setGroupId(null);
+                user.setUnitId(unitId);
+            }
+            case ADMIN -> {
+                if (request.groupId() != null || request.unitId() != null) {
+                    throw new IllegalArgumentException("ADMIN não deve informar grupo ou unidade");
+                }
+                user.setGroupId(null);
+                user.setUnitId(null);
+            }
+        }
+        user.setAccessProfile(profile);
+    }
+
     private static UserResponse toResponse(User user) {
         return new UserResponse(user.getId(), user.getEmail(), user.getName(), user.getStatus(),
-            user.getAccessProfile(), user.getVersion());
+            user.getAccessProfile(), user.getGroupId(), user.getUnitId(), user.getVersion());
     }
 }

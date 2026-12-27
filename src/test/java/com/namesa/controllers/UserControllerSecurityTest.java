@@ -46,7 +46,7 @@ class UserControllerSecurityTest {
     void anyoneCanCreateUser() throws Exception {
         UUID id = UUID.randomUUID();
         when(users.create(any())).thenReturn(new UserResponse(id, "admin@example.com", "Admin",
-            AccountStatus.ACTIVE, AccessProfile.ADMIN, 0L));
+            AccountStatus.ACTIVE, AccessProfile.ADMIN, null, null, 0L));
 
         mvc.perform(post("/api/v1/users")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -72,7 +72,7 @@ class UserControllerSecurityTest {
         User admin = user(AccessProfile.ADMIN);
         when(tokens.authenticate("admin-token")).thenReturn(Optional.of(admin));
         when(users.get(id)).thenReturn(new UserResponse(id, "person@example.com", "Person",
-            AccountStatus.ACTIVE, AccessProfile.EMPLOYEE, 0L));
+            AccountStatus.ACTIVE, AccessProfile.EMPLOYEE, null, UUID.randomUUID(), 0L));
         mvc.perform(get("/api/v1/users/{id}", id)
                 .cookie(new Cookie(SessionTokenService.COOKIE_NAME, "admin-token")))
             .andExpect(status().isOk())
@@ -84,7 +84,7 @@ class UserControllerSecurityTest {
         UUID id = UUID.randomUUID();
         when(tokens.authenticate("admin-token")).thenReturn(Optional.of(user(AccessProfile.ADMIN)));
         when(users.update(any(), any())).thenReturn(new UserResponse(id, "person@example.com", "Person",
-            AccountStatus.ACTIVE, AccessProfile.EMPLOYEE, 1L));
+            AccountStatus.ACTIVE, AccessProfile.EMPLOYEE, null, UUID.randomUUID(), 1L));
         Cookie cookie = new Cookie(SessionTokenService.COOKIE_NAME, "admin-token");
 
         mvc.perform(put("/api/v1/users/{id}", id).cookie(cookie).with(csrf())

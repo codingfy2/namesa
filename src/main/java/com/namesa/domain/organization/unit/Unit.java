@@ -32,6 +32,9 @@ public class Unit {
     @Column(name = "name")
     private String name;
 
+    @Column(name = "cnpj", length = 14)
+    private String cnpj;
+
     @Column(name = "timezone")
     private String timezone;
 

@@ -7,6 +7,7 @@ public record UnitResponse(
     UUID groupId,
     String slug,
     String name,
+    String cnpj,
     String timezone,
     Boolean active,
     Long version

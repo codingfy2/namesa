@@ -16,6 +16,8 @@ import com.namesa.domain.access.user.User;
 import com.namesa.domain.access.user.dto.UserRequest;
 import com.namesa.repositories.UserSessionRepository;
 import com.namesa.repositories.UserUnitRoleRepository;
+import com.namesa.repositories.GroupRepository;
+import com.namesa.repositories.UnitRepository;
 import com.namesa.repositories.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import java.util.Optional;
@@ -29,16 +31,20 @@ class UserServiceTest {
     private final UserRepository repository = mock(UserRepository.class);
     private final UserSessionRepository sessions = mock(UserSessionRepository.class);
     private final UserUnitRoleRepository roles = mock(UserUnitRoleRepository.class);
+    private final GroupRepository groups = mock(GroupRepository.class);
+    private final UnitRepository units = mock(UnitRepository.class);
     private final PasswordEncoder encoder = new BCryptPasswordEncoder();
     private UserService service;
 
     @BeforeEach
     void setUp() {
-        service = new UserService(repository, sessions, roles, encoder);
+        service = new UserService(repository, sessions, roles, groups, units, encoder);
     }
 
     @Test
     void createHashesPasswordAndPersistsStatusAndProfile() {
+        UUID unitId = UUID.randomUUID();
+        when(units.existsById(unitId)).thenReturn(true);
         when(repository.save(any(User.class))).thenAnswer(invocation -> {
             User user = invocation.getArgument(0);
             user.setId(UUID.randomUUID());
@@ -46,7 +52,7 @@ class UserServiceTest {
         });
 
         var response = service.create(new UserRequest("  PERSON@Example.COM  ", "secret123",
-            "  Pessoa  ", AccountStatus.ACTIVE, AccessProfile.EMPLOYEE));
+            "  Pessoa  ", AccountStatus.ACTIVE, AccessProfile.EMPLOYEE, null, unitId));
 
         var saved = org.mockito.ArgumentCaptor.forClass(User.class);
         verify(repository).save(saved.capture());
@@ -54,6 +60,7 @@ class UserServiceTest {
         assertEquals("Pessoa", response.name());
         assertEquals(AccountStatus.ACTIVE, response.status());
         assertEquals(AccessProfile.EMPLOYEE, response.accessProfile());
+        assertEquals(unitId, response.unitId());
         assertTrue(encoder.matches("secret123", saved.getValue().getPasswordHash()));
     }
 
@@ -67,7 +74,7 @@ class UserServiceTest {
         when(repository.save(user)).thenReturn(user);
 
         var response = service.update(id, new UserRequest("new@example.com", null,
-            "Novo nome", AccountStatus.INACTIVE, AccessProfile.ADMIN));
+            "Novo nome", AccountStatus.INACTIVE, AccessProfile.ADMIN, null, null));
 
         assertTrue(encoder.matches("old-password", user.getPasswordHash()));
         assertEquals(AccountStatus.INACTIVE, response.status());
@@ -96,5 +103,22 @@ class UserServiceTest {
         order.verify(sessions).deleteAllByUserId(id);
         order.verify(roles).deleteAllByUserId(id);
         order.verify(repository).delete(user);
+    }
+
+    @Test
+    void ownerRequiresExistingGroup() {
+        UUID groupId = UUID.randomUUID();
+        assertThrows(IllegalArgumentException.class,
+            () -> service.create(new UserRequest("owner@example.com", "secret123", "Owner",
+                AccountStatus.ACTIVE, AccessProfile.OWNER, groupId, null)));
+        verify(repository, never()).save(any(User.class));
+    }
+
+    @Test
+    void employeeRequiresUnit() {
+        assertThrows(IllegalArgumentException.class,
+            () -> service.create(new UserRequest("employee@example.com", "secret123", "Employee",
+                AccountStatus.ACTIVE, AccessProfile.EMPLOYEE, null, null)));
+        verify(repository, never()).save(any(User.class));
     }
 }
